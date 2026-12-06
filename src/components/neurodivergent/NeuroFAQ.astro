@@ -1,0 +1,67 @@
+---
+const faqs = [
+  {
+    q: "Why focus on needs instead of diagnoses?",
+    a: "A diagnosis does not always tell other people what actually helps you. Needs and preferences give others something practical to understand and work with – without requiring you to disclose a diagnosis.",
+  },
+  {
+    q: "Why use symbols for needs and preferences?",
+    a: "Symbols give people a simple way to communicate how they work best. They can make needs easier to notice, understand and talk about before misunderstandings arise.",
+  },
+  {
+    q: "How can this help teachers?",
+    a: "Teachers are not always informed about a student’s access needs. Sharing practical preferences can give them more context and help them respond earlier and more appropriately.",
+  },
+  {
+    q: "Is this only about challenges?",
+    a: "No. The goal is also to create better conditions for different ways of thinking and working. Designing around specific access needs can improve the experience for many more people – a principle known as the curb-cut effect.",
+  },
+  { q: "Do I need a diagnosis to use the symbols?", a: "No. You can share what helps you without having a diagnosis or choosing to disclose one." },
+  {
+    q: "What happens if someone ignores a symbol?",
+    a: "A symbol cannot guarantee that a need will be respected. It is a communication tool that helps make preferences visible and easier to discuss.",
+  },
+];
+---
+
+<section
+  class="grid grid-cols-1 lg:grid-cols-2 gap-x-10 md:gap-x-16 gap-y-6 md:gap-y-8 lg:gap-y-20 bg-(--bg) px-6 sm:px-10 md:px-16 lg:px-24 xl:px-40 pt-10 pb-16 md:pb-20"
+  id="faq-section"
+>
+  <div class="text-(--text) text-center lg:text-left">
+    <h2 class="font-heading max-w-120 mx-auto lg:mx-0 text-3xl md:text-4xl lg:text-5xl">Others have asked about...</h2>
+  </div>
+
+  <div class="flex flex-col gap-2 w-full max-w-2xl mx-auto lg:max-w-none">
+    {faqs.map((faq, i) => (
+      <details class="collapse collapse-arrow" name="faq" open={i === 0}>
+        <summary class="collapse-title font-text text-(--dark) bg-(--grey-light) dark:bg-(--grey-mid) border border-(--grey-mid) rounded-box">
+          {faq.q}
+        </summary>
+        <div class="collapse-content font-text text-(--text) text-sm pt-3 px-4">
+          <p>{faq.a}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+
+  <div class="text-(--text) text-center lg:text-left mt-10 lg:mt-0">
+    <h2 class="font-heading text-3xl md:text-4xl">Unsure about anything?</h2>
+  </div>
+
+  <div>
+    <div class="flex flex-col lg:flex-row items-center lg:items-start justify-center lg:justify-start gap-6 lg:gap-10 text-center lg:text-left">
+      <div class="font-text-light w-full max-w-sm lg:w-60 text-(--text)">
+        <p>Contact us and we’ll help you figure out what makes sense for you.</p>
+        <a href="mailto:contact@folkaet.com" class="inline-block mt-5 underline link!">
+          Contact us →
+        </a>
+      </div>
+      <img
+        src="/images/Neurodivergent/explorer_contact.svg"
+        alt="A yellow avatar with three exclamation lines above their head"
+        class="h-28 w-28 sm:h-30 sm:w-30 shrink-0"
+      />
+    </div>
+  </div>
+</section>

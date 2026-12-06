@@ -1,0 +1,107 @@
+---
+---
+
+<section class="section-skeleton bg-(--bg)! overflow-x-clip" id="support-section">
+  <img src="/images/BG/YellowBackgroundBottom.svg" class="w-full h-auto bg-repeat z-9 -translate-y-1" alt="Yellow background with a subtle pattern" />
+  <div class="content-inner gridContainer flex flex-col items-center w-full px-6 sm:px-10 md:px-12 lg:px-30 pt-8 pb-12 md:pt-12 md:pb-14 lg:pt-28 lg:pb-16">
+    <!-- Centred intro, sits above the zigzag -->
+    <div class="intro flex flex-col items-center text-center max-w-3xl">
+      <h2 class="title font-heading text-3xl w-auto md:text-5xl md:w-auto">We support you every step of the way</h2>
+      <p class="description font-text-light w-auto max-w-145 pt-6 md:pt-8 font-medium">
+        Using an access rider we show your team how to support you during communication and assignments. This removes doubts and makes working
+        together easier for everyone right away.
+      </p>
+    </div>
+
+    <!-- Zigzag: 4 items in 2 columns, odd items are lifted on desktop -->
+    <div class="ContentGrid grid grid-cols-1 lg:grid-cols-2 gap-20 md:gap-24 lg:gap-x-[20%] lg:gap-y-10 mt-16 md:mt-20 lg:mt-80 w-full max-w-xl lg:max-w-none">
+      <div class="contentContainer zigzag-item flex flex-col items-center text-center lg:items-start lg:text-left">
+        <img
+          src="/images/Neurodivergent/hwh_avatar1.svg"
+          alt='Three avatars in yellow, orange and red with speech bubbles: "I put all my energy in the morning hours", "I work best after the morning rush" and "I am good at giving colleagues space".'
+          class="w-full max-w-72 h-auto lg:max-w-none lg:w-113.25 lg:-ml-16 dark:hidden"
+        />
+        <img
+          src="/images/Neurodivergent/hwh_avatar1-light.svg"
+          alt='Three avatars in yellow, orange and red with speech bubbles: "I put all my energy in the morning hours", "I work best after the morning rush" and "I am good at giving colleagues space".'
+          class="w-full max-w-72 h-auto lg:max-w-none lg:w-113.25 lg:-ml-16 hidden dark:block"
+        />
+        <p class="subtitle font-text-bold-italic mt-4">Find people who fit</p>
+        <p class="font-text-light mt-2">
+          Look beyond the first impressions and connect with people who match your values, interests and ways of working.
+        </p>
+        <a href="https://www.folkaet.com/auth" class="btn mt-6 md:mt-8">
+          Find your people
+        </a>
+      </div>
+      <div class="contentContainer zigzag-item flex flex-col items-center text-center lg:items-start lg:text-left">
+        <img
+          src="/images/Neurodivergent/hwh_avatar2.svg"
+          alt='A light green avatar with speech bubbles: "I am sensitive to change" and "I need reassurance".'
+          class="w-full max-w-72 h-auto lg:max-w-none lg:w-92 dark:hidden"
+        />
+        <img
+          src="/images/Neurodivergent/hwh_avatar2-light.svg"
+          alt='A light green avatar with speech bubbles: "I am sensitive to change" and "I need reassurance".'
+          class="w-full max-w-72 h-auto lg:max-w-none lg:w-92 hidden dark:block"
+        />
+        <p class="subtitle font-text-bold-italic mt-4">Be clear about what helps</p>
+        <p class="font-text-light mt-2">
+          Describe the conditions that make collaboration easier for you. From the way you communicate, how you prefer structure to sensory
+          preferences and practical support.
+        </p>
+      </div>
+      <div class="contentContainer zigzag-item flex flex-col items-center text-center lg:items-start lg:text-left">
+        <img
+          src="/images/Neurodivergent/hwh_avatar3.svg"
+          alt="A pink avatar with a checklist, and three different pictograms underneath to represent different needs"
+          class="w-full max-w-64 h-auto lg:max-w-none lg:w-71 dark:hidden"
+        />
+        <img
+          src="/images/Neurodivergent/hwh_avatar3-light.svg"
+          alt="A pink avatar with a checklist, and three different pictograms underneath to represent different needs"
+          class="w-full max-w-64 h-auto lg:max-w-none lg:w-71 hidden dark:block"
+        />
+        <p class="subtitle font-text-bold-italic mt-4">Show more than your cv</p>
+        <p class="font-text-light mt-2">
+          A cv show others what you have done. We show how you think, what matters to you and what you bring into a team.
+        </p>
+      </div>
+      <div class="contentContainer zigzag-item flex flex-col items-center text-center lg:items-start lg:text-left">
+        <img
+          src="/images/Neurodivergent/hwh_avatar4.svg"
+          alt="A 3 by 2 grid of different pictograms representing different needs"
+          class="w-full max-w-56 h-auto lg:max-w-none lg:w-48 dark:hidden"
+        />
+        <img
+          src="/images/Neurodivergent/hwh_avatar4-light.svg"
+          alt="A 3 by 2 grid of different pictograms representing different needs"
+          class="w-full max-w-56 h-auto lg:max-w-none lg:w-48 hidden dark:block"
+        />
+        <p class="subtitle font-text-bold-italic mt-4">Stay in control</p>
+        <p class="font-text-light mt-2">
+          Choose what you want to share and when. Your preferences are only visible to people who already share their own.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <img
+    src="/images/BG/GreyBackgroundTop.svg"
+    class="translate-y-0.5 bg-repeat w-full h-auto z-9 dark:hidden"
+    alt="Grey background with a subtle pattern"
+  />
+  <img
+    src="/images/BG/GreyDarkBGTop.svg"
+    class="translate-y-0.5 bg-repeat w-full h-auto z-9 hidden dark:block"
+    alt="Dark grey background with a subtle pattern"
+  />
+</section>
+
+<style>
+  @media (width >= 64rem /* 1024px */) {
+    .zigzag-item:nth-child(odd) {
+      transform: translateY(-50%);
+    }
+  }
+</style>

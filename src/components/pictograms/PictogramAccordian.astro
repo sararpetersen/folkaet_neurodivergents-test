@@ -1,0 +1,354 @@
+---
+// One entry per pictogram. `icon` is the file name in /public/images/Pictograms/Icons (without .svg).
+// `quote` is what the person might say, `meaning` is the "This may mean" text.
+// Leave a field empty ('') and it simply isn't shown.
+const categories = [
+  {
+    title: "Communication and information",
+    items: [
+      {
+        icon: "concrete-explanations",
+        title: "Concrete explanations",
+        quote: "Say what you mean and I’m good to go.",
+        meaning:
+          "Clear and direct explanations make information easier to understand. Specific examples, descriptive wording and fewer implied meanings help reduce uncertainty.",
+      },
+      {
+        icon: "extra-time-to-process",
+        title: "Extra time to process",
+        quote: "A little thinking time helps me give you a better answer.",
+        meaning:
+          "Some people need a little longer to take in information before responding. Giving them time to think can make conversations and decisions easier.",
+      },
+      {
+        icon: "prefers-written-communication",
+        title: "Written communication",
+        quote: "Writing gives me time to take things in and respond clearly.",
+        meaning:
+          "Written messages can make it easier to process information and respond at your own pace. This might mean preferring chat, email or written follow-ups over spoken communication.",
+      },
+      {
+        icon: "written-instructions",
+        title: "Written instructions",
+        quote: "Write it down and I can come back to it whenever I need.",
+        meaning:
+          "Written instructions provide something to return to later. They can make tasks easier to remember, follow and complete without having to rely on memory alone.",
+      },
+      {
+        icon: "prefers-no-phone-calls",
+        title: "Prefers no phone calls",
+        quote: "My phone works beautifully as a texting device.",
+        meaning:
+          "Unexpected or live phone conversations may be harder to manage. Messaging or arranging calls in advance can make communication more comfortable and predictable.",
+      },
+      {
+        icon: "visual-cues",
+        title: "Visual cues",
+        quote: "Show me and there’s a good chance it’ll click.",
+        meaning: "Images, diagrams, examples or other visual information can make something easier to understand than words alone.",
+      },
+      {
+        icon: "hearing-impaired",
+        title: "Hearing impaired",
+        quote: "I may miss a sound or two, but clear communication keeps me in the loop.",
+        meaning:
+          "Spoken information can be harder to catch. Clear speech, captions, written information or being able to see the speaker may make communication easier.",
+      },
+      {
+        icon: "vision-impaired",
+        title: "Vision impaired",
+        quote: "I take in the world differently – accessible information keeps it within reach.",
+        meaning:
+          "Visual information may need to be presented in another way. Accessible digital content, clear descriptions, appropriate contrast or alternative formats can make information easier to access.",
+      },
+    ],
+  },
+  {
+    title: "Focus and structure",
+    items: [
+      {
+        icon: "checklists",
+        title: "Checklists",
+        quote: "Give me a checklist and watch those boxes disappear.",
+        meaning: "Breaking a task into clear steps can make it easier to get started, keep track of progress and know what comes next.",
+      },
+      {
+        icon: "concentration-issues",
+        title: "Concentration issues",
+        quote: "My focus likes to wander – give it something to grab onto and it usually finds its way back.",
+        meaning:
+          "Staying focused can vary depending on the task, environment or level of interest. Fewer distractions, clear priorities or shorter work periods may help.",
+      },
+      {
+        icon: "one-thing-at-a-time",
+        title: "One thing at a time",
+        quote: "One tab at a time and I’m much more likely to finish the page.",
+        meaning:
+          "Working on several things at once can make it harder to focus. Clear priorities and finishing one task before moving to the next may make work easier.",
+      },
+      {
+        icon: "needs-structure",
+        title: "Needs structure",
+        quote: "Give me the map and I’m much happier finding the way.",
+        meaning:
+          "Clear goals, responsibilities and steps can make tasks easier to understand and start. Knowing what is expected can also reduce uncertainty.",
+      },
+      {
+        icon: "needs-predictability",
+        title: "Needs predictability",
+        quote: "Knowing what comes next frees up my brain for everything else.",
+        meaning:
+          "Knowing what to expect can make it easier to plan and focus. Clear schedules, routines or information about what comes next may help.",
+      },
+      {
+        icon: "needs-advance-notice",
+        title: "Needs advance notice",
+        quote: "Give me a heads-up and I can roll with the change much more easily.",
+        meaning: "Being told about changes in advance can give someone time to prepare, reorganise or adjust expectations.",
+      },
+      {
+        icon: "reminders",
+        title: "Reminders",
+        quote: "A friendly nudge saves me from wondering what I definitely forgot.",
+        meaning:
+          "Reminders can make it easier to keep track of tasks, deadlines or appointments. This might be a message, notification or shared calendar.",
+      },
+      {
+        icon: "time-optimist",
+        title: "Time optimist",
+        quote: "I have enormous faith in how much fits into five minutes.",
+        meaning:
+          "Estimating how long tasks will take may be difficult. Clear timeframes, reminders or extra planning can help make deadlines easier to manage.",
+      },
+      {
+        icon: "sensitive-to-change",
+        title: "Sensitive to change",
+        quote: "I can change gears – I just appreciate seeing the turn coming.",
+        meaning: "Unexpected changes can take extra energy to process. Giving notice and explaining what is changing can make transitions easier.",
+      },
+    ],
+  },
+  {
+    title: "Sensory environment",
+    items: [
+      {
+        icon: "needs-quiet",
+        title: "Needs quiet",
+        quote: "Turn the background down and my brain turns up.",
+        meaning: "Background noise can make it harder to focus or process information. A quieter space, headphones or fewer interruptions may help.",
+      },
+      {
+        icon: "noise-sensitive",
+        title: "Noise sensitive",
+        quote: "My ears notice everything, whether I asked them to or not.",
+        meaning:
+          "Some sounds can feel especially distracting, uncomfortable or overwhelming. Reducing unnecessary noise or giving access to quieter spaces may make the environment easier to manage.",
+      },
+      {
+        icon: "low-sensory-load",
+        title: "Low sensory load",
+        quote: "Less sensory noise leaves more room for the good stuff.",
+        meaning:
+          "Busy environments with lots of sound, movement, light or other input can take extra energy to process. A calmer environment may make it easier to focus and participate.",
+      },
+      {
+        icon: "sensitive-to-light",
+        title: "Sensitive to light",
+        quote: "My eyes and bright lights have agreed to disagree.",
+        meaning:
+          "Bright, flickering or harsh lighting can be uncomfortable or distracting. Softer lighting, natural light or the option to adjust the environment may help.",
+      },
+      {
+        icon: "no-bright-colours",
+        title: "No bright colors",
+        quote: "My eyes prefer when the color palette isn’t yelling at me.",
+        meaning:
+          "Very bright or highly saturated colours can make visual information harder or less comfortable to look at. More subdued colours or simpler visual layouts may be easier to process.",
+      },
+      {
+        icon: "needs-fidget",
+        title: "Needs fidget",
+        quote: "Busy hands, focused brain – it’s a surprisingly good team.",
+        meaning: "Small movements or using a fidget object can help with focus, regulation or staying engaged during meetings and tasks.",
+      },
+      {
+        icon: "needs-movement",
+        title: "Needs movement",
+        quote: "A little movement keeps both me and my thoughts moving.",
+        meaning:
+          "Sitting still for long periods may make it harder to concentrate or stay comfortable. Standing, walking or taking movement breaks may help.",
+      },
+    ],
+  },
+  {
+    title: "Energy and pacing",
+    items: [
+      {
+        icon: "cannot-sit-long-meetings",
+        title: "No long meetings",
+        quote: "Long meetings and I aren’t best friends – a change of pace keeps me switched on.",
+        meaning:
+          "Long meetings can make it harder to stay focused, comfortable or engaged. Shorter sessions, breaks or a change of activity may help.",
+      },
+      {
+        icon: "hard-mornings",
+        title: "Hard mornings",
+        quote: "My brain clocks in a little later – I do some of my best work after the morning rush.",
+        meaning:
+          "Early starts or demanding tasks first thing in the morning may be harder. Later meetings or placing important tasks later in the day may work better.",
+      },
+      {
+        icon: "low-energy",
+        title: "Low battery",
+        quote: "My battery isn’t always full, so I’ve learned to spend it on what matters.",
+        meaning:
+          "Energy levels may vary from day to day or throughout the day. Flexibility, breaks or prioritising important tasks can help make energy easier to manage.",
+      },
+      {
+        icon: "needs-breaks",
+        title: "Needs breaks",
+        quote: "A quick reset keeps me sharper for longer.",
+        meaning: "Regular breaks can help with focus, comfort or energy. Short pauses between tasks or meetings may make it easier to stay engaged.",
+      },
+      {
+        icon: "needs-flexibility",
+        title: "Needs flexibility",
+        quote: "Give the plan a little breathing room and I’ll find my way through it.",
+        meaning:
+          "Some people work better when there is room to adapt timing, tasks or working methods. A little flexibility can make it easier to respond to changing needs.",
+      },
+      {
+        icon: "chronic-pain",
+        title: "Chronic pain",
+        quote: "My body has its own agenda sometimes, so my pace can vary.",
+        meaning:
+          "Pain can affect concentration, movement, energy or how long someone can work comfortably. Flexible pacing, breaks or adjustments to the environment may help.",
+      },
+      {
+        icon: "limited-standing",
+        title: "Limited standing",
+        quote: "I’m much better company when I don’t have to stay on my feet forever.",
+        meaning:
+          "Standing for long periods may be difficult or uncomfortable. Access to seating and the option to sit during activities can make participation easier.",
+      },
+    ],
+  },
+  {
+    title: "Social and collaboration",
+    items: [
+      {
+        icon: "introverted",
+        title: "Doesn't talk much",
+        quote: "I might be quiet at first – that doesn’t mean I’m not taking it all in.",
+        meaning:
+          "Occasional feedback or confirmation can make expectations clearer and reduce uncertainty. A short check-in may be enough to help someone feel more confident about what they are doing.",
+      },
+      {
+        icon: "prefers-small-groups",
+        title: "Prefers small groups",
+        quote: "Give me a smaller circle and there’s much more room for me to join in.",
+        meaning:
+          "Large groups can make it harder to follow conversations or feel comfortable contributing. Smaller teams or breakout groups may make participation easier.",
+      },
+      {
+        icon: "needs-reassurance",
+        title: "Needs reassurance",
+        quote: "A quick ‘you’re on the right track’ goes a surprisingly long way.",
+        meaning:
+          "Occasional feedback or confirmation can make expectations clearer and reduce uncertainty. A short check-in may be enough to help someone feel more confident about what they are doing.",
+      },
+      {
+        icon: "needs-alone-time",
+        title: "Needs alone time",
+        quote: "A bit of solo time helps me recharge for round two.",
+        meaning:
+          "Time alone can help someone recover after social interaction or concentrated teamwork. Having the option to step away for a while may make it easier to stay engaged overall.",
+      },
+      {
+        icon: "talks-fast",
+        title: "Talks fast",
+        quote: "I’m a speedy talker – but I can hit the brakes if you give me a nudge.",
+        meaning:
+          "Someone may naturally speak quickly, especially when excited or engaged. A gentle reminder to slow down or pause can make conversations easier to follow.",
+      },
+      {
+        icon: "gets-overwhelmed",
+        title: "Gets overwhelmed",
+        quote: "My brain sometimes opens too many tabs at once.",
+        meaning:
+          "Too much information, activity or pressure at the same time can become difficult to process. Clear priorities, fewer simultaneous demands or a short break may help.",
+      },
+    ],
+  },
+  {
+    title: "Mobility and access",
+    items: [
+      {
+        icon: "uses-walking-aid",
+        title: "Uses walking aid",
+        quote: "My walking aid helps me get to where I’m going – it’s part of the setup.",
+        meaning:
+          "Someone may use a cane, crutches, walker or another mobility aid. Step-free routes, enough space to move and avoiding unnecessary obstacles can make access easier.",
+      },
+      {
+        icon: "wheelchair-user",
+        title: "Wheelchair user",
+        quote: "My wheels get me to where I’m going – accessible routes make the journey easier.",
+        meaning:
+          "A wheelchair user may need step-free access, enough turning space and accessible seating or work areas. Clear routes and accessible entrances can make participation much easier.",
+      },
+      {
+        icon: "no-pick-up-needed",
+        title: "No pick-up needed",
+        quote: "If I fall, give me a moment – I’ll let you know if I need a hand.",
+        meaning:
+          "Someone may be prone to falling but prefer to get back up independently. Unless they ask for help or seem to be in immediate danger, giving them a moment and following their lead can help preserve autonomy and comfort.",
+      },
+    ],
+  },
+];
+---
+
+<section class="bg-(--bg) text-(--text)" id="accordion-section">
+  <div class="content-inner px-6 sm:px-10 md:px-12 lg:px-30 pb-16 md:pb-24">
+    <!-- Intro -->
+    <div class="flex flex-col items-center text-center">
+      <h2 class="font-heading text-3xl md:text-4xl">Explore the pictograms</h2>
+      <p class="font-text-light max-w-145 mt-6">
+        Each pictogram represents a practical need, preference or way of working. Browse the categories to see what they can mean in practice.
+      </p>
+    </div>
+
+    <!-- Accordion: native <details> elements sharing one `name` = only one open at a time -->
+    <div class="max-w-3xl mx-auto mt-12 flex flex-col gap-2">
+      {categories.map((category) => (
+        <details class="collapse collapse-arrow" name="pictogram-categories">
+          <summary class="collapse-title font-text-bold-italic text-(--dark) bg-(--grey-light) dark:bg-(--grey-mid) border border-(--grey-mid) rounded-box">
+            {category.title}
+          </summary>
+          <div class="collapse-content px-0!">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+              {category.items.map((item) => (
+                <div class="flex flex-col gap-4 border border-(--grey-mid) rounded-box p-5">
+                  <p class="font-text text-lg">{item.title}</p>
+                  <div class="flex items-center gap-4">
+                    <img src={`/images/Pictograms/Icons/${item.icon}.svg`} alt={item.title} class="w-12 h-12 shrink-0 dark:invert" />
+                    {item.quote && (
+                      <p class="font-text text-sm text-(--dark) bg-(--grey-light) dark:bg-(--grey-mid) rounded-box px-4 py-3">{item.quote}</p>
+                    )}
+                  </div>
+                  {item.meaning && (
+                    <div>
+                      <p class="font-text-italic">This may mean</p>
+                      <p class="font-text text-sm mt-2">{item.meaning}</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

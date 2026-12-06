@@ -1,0 +1,22 @@
+---
+import MainLayout from "../layouts/Layout.astro";
+import PictogramHeader from "../components/pictograms/PictogramHeader.astro";
+import PictogramFooter from "../components/pictograms/PictogramFooter.astro";
+import PictogramHero from "../components/pictograms/PictogramHero.astro";
+import PictogramIntro from "../components/pictograms/PictogramIntro.astro";
+import PictogramExamples from "../components/pictograms/PictogramExamples.astro";
+import PictogramAccordian from "../components/pictograms/PictogramAccordian.astro";
+import PictogramCTA from "../components/pictograms/PictogramCTA.astro";
+---
+
+<MainLayout title="Work Pairs | Pictogram Library">
+  <PictogramHeader />
+  <main id="main" tabindex="-1">
+    <PictogramHero />
+    <PictogramIntro />
+    <PictogramExamples />
+    <PictogramAccordian />
+    <PictogramCTA />
+  </main>
+  <PictogramFooter />
+</MainLayout>

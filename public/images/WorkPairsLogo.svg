@@ -1,0 +1,30 @@
+<svg width="182" height="166" viewBox="0 0 182 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="134.3" cy="58" r="24" fill="#FFC653"/>
+<g filter="url(#filter0_g_633_1105)">
+<path d="M174.456 164L95.1434 164L89.7998 150.803L123.759 117.919L89.7998 85.0343L100.487 74.0002L134.8 107.227L169.113 74.0002L179.8 85.0343L145.841 117.919L179.8 150.803L174.456 164ZM134.8 128.61L114.116 148.64L155.484 148.64L134.8 128.61Z" fill="#4CBD97"/>
+</g>
+<circle cx="47.7998" cy="24" r="24" fill="#EE4970"/>
+<g filter="url(#filter1_g_633_1105)">
+<path d="M12.487 39L46.7998 71.9103L81.1126 39L91.7998 49.929L57.8405 82.5L91.7998 115.071L81.1126 126L46.7998 93.09L12.487 126L1.7998 115.071L35.7588 82.5L1.7998 49.929L12.487 39Z" fill="#1D68C3"/>
+</g>
+<defs>
+<filter id="filter0_g_633_1105" x="87.9998" y="72.2002" width="93.6" height="93.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.016750417649745941 0.016750417649745941" numOctaves="3" seed="450" />
+<feDisplacementMap in="shape" scale="3.5999999046325684" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_633_1105">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<filter id="filter1_g_633_1105" x="-0.000195265" y="37.2" width="93.6" height="90.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.016750417649745941 0.016750417649745941" numOctaves="3" seed="450" />
+<feDisplacementMap in="shape" scale="3.5999999046325684" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_633_1105">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>

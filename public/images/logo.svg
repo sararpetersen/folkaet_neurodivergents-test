@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Work Pairs logo">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#b85c38"/>
+      <stop offset="100%" stop-color="#8e3d20"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="32" fill="#fff7f0"/>
+  <path d="M35 82V44h16l13 22 13-22h16v38H79V60L64 84 49 60v22z" fill="url(#g)"/>
+</svg>

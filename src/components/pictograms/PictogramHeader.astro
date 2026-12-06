@@ -1,0 +1,189 @@
+---
+import sunIcon from "../../../public/images/Icon-sun.svg?raw";
+import moonIcon from "../../../public/images/Icon-moon.svg?raw";
+import burgerIcon from "../../../public/images/Icon-burger.svg?raw";
+
+const links = [
+  ["About", "/pictograms#about-section"],
+  ["Pictograms", "/pictograms#accordion-section"],
+  ["Contact", "/pictograms#contact-section"],
+];
+---
+
+<header class="header bg-(--bg) font-heading lg:font-text">
+  <div class="m-auto header__inner p-2.5 items-center flex gap-2.5 flex-col lg:flex-row justify-between">
+    <div class="flex justify-between w-full p-2.5 lg:w-max items-center gap-2">
+      <div class="flex items-center gap-6">
+        <a class="brand" href="/#" aria-label="Home">
+          <img class="brand__logo dark:hidden" src="/images/Logo/WorkPairsLogo.svg" alt="WorkPairs Logo" />
+          <img class="brand__logo hidden dark:block" src="/images/Logo/WorkPairsLogoDark.svg" alt="WorkPairs Logo (Dark)" />
+        </a>
+
+        <!-- Breadcrumb back to the main neurodivergent page -->
+        <nav aria-label="Breadcrumb" class="hidden sm:block">
+          <ol class="flex items-center gap-1.5 m-0 p-0 list-none text-sm font-text">
+            <li>
+              <a href="/" class="p-0 hover:underline">
+                Home
+              </a>
+            </li>
+            <li aria-hidden="true" class="opacity-70">
+              /
+            </li>
+            <li aria-current="page" class="opacity-70">
+              Pictograms
+            </li>
+          </ol>
+        </nav>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" class="btn btn-ghost btn-circle theme-toggle" aria-label="Toggle theme" aria-pressed="false">
+          <Fragment set:html={moonIcon} />
+        </button>
+        <button id="menu-toggle" class="lg:hidden btn btn-neutral btn-square" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+          <Fragment set:html={burgerIcon} />
+        </button>
+      </div>
+    </div>
+
+    <nav id="primary-nav" aria-label="Primary">
+      <ul class="items-center lg:flex flex-col lg:flex-row flex-wrap gap-1 m-0 p-0 list-none">
+        {links.map(([label, href]) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
+
+        <li>
+          <a href="https://www.folkaet.com/auth" target="_blank" rel="noopener" class="btn">
+            Find your people<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand {
+    font-size: 1rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .brand__logo {
+    height: 44px;
+    width: auto;
+  }
+
+  nav a:not(.btn) {
+    display: inline-block;
+    min-height: 44px;
+    align-content: center;
+    padding: 0.4rem 0.6rem;
+    color: var(--text);
+  }
+
+  nav a:not(.btn):hover,
+  nav a:not(.btn):focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Icon buttons: 44px touch target, icons sized explicitly */
+  .header :global(.btn-square),
+  .header :global(.btn-circle) {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .theme-toggle :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  #menu-toggle :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (max-width: 1023px) {
+    .header__inner {
+      flex-direction: column;
+      justify-content: center;
+      padding: 0.5rem 1rem;
+    }
+
+    #primary-nav {
+      display: none;
+      width: 100%;
+    }
+
+    #primary-nav.is-open {
+      display: block;
+      padding: 0.25rem 0.75rem 1.25rem;
+    }
+
+    #primary-nav li + li {
+      margin-top: 0.25rem;
+    }
+
+    #primary-nav .btn {
+      margin-top: 0.5rem;
+    }
+  }
+</style>
+
+<script>
+  const themeToggle = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+
+  const syncThemeToggle = () => {
+    themeToggle?.setAttribute("aria-pressed", String(root.getAttribute("data-theme") === "dark"));
+  };
+  syncThemeToggle();
+
+  themeToggle?.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    syncThemeToggle();
+  });
+
+  const menuToggle = document.getElementById("menu-toggle");
+  const primaryNav = document.getElementById("primary-nav");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = primaryNav?.classList.toggle("is-open");
+    menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  });
+
+  const closeMenu = () => {
+    primaryNav?.classList.remove("is-open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && primaryNav?.classList.contains("is-open")) {
+      closeMenu();
+      menuToggle?.focus();
+    }
+  });
+
+  primaryNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      primaryNav.classList.remove("is-open");
+      menuToggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
